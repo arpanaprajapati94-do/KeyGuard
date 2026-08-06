@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Page Not Found - KeyGuard{% endblock %}
+
+{% block content %}
+<section class="page-section section notfound-section">
+    <div class="container">
+        <div class="notfound-card glass-card animate-in">
+            <div class="notfound-code">404</div>
+            <h1 class="page-title">Page <span class="gradient-text">Not Found</span></h1>
+            <p>Sorry, the page you're looking for doesn't exist or has been moved.</p>
+            <div class="hero-actions">
+                <a href="{% url 'home' %}" class="btn btn-primary">🏠 Back to Home</a>
+                <a href="{% url 'home' %}#generator" class="btn btn-ghost">⚡ Generate Password</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

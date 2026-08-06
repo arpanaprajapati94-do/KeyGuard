@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About - KeyGuard{% endblock %}
+
+{% block content %}
+<section class="page-section section">
+    <div class="container">
+        <div class="section-heading animate-in">
+            <h1 class="page-title">About <span class="gradient-text">KeyGuard</span></h1>
+            <p class="section-subtitle">Your trusted partner in password security.</p>
+        </div>
+
+        <div class="about-content">
+            <div class="about-card glass-card animate-in">
+                <div class="about-icon">🔐</div>
+                <h2>Our Mission</h2>
+                <p>KeyGuard was created with a simple mission: to make strong password generation effortless, secure, and accessible to everyone. In an increasingly connected world, weak passwords remain one of the biggest security vulnerabilities. We believe everyone deserves a simple, private tool to protect their digital identity.</p>
+                <p>That's why KeyGuard generates passwords using Python's cryptographically secure <code>secrets</code> module — the same standard trusted by security professionals worldwide. We never store your passwords, never track you, and never compromise on quality.</p>
+            </div>
+
+            <div class="about-card glass-card animate-in">
+                <div class="about-icon">🛡️</div>
+                <h2>Our Values</h2>
+                <ul class="about-values">
+                    <li><strong>Security First:</strong> Every password is generated with the highest-grade cryptographic randomness.</li>
+                    <li><strong>Privacy by Design:</strong> We never store passwords or personal data. Nothing leaves your browser session.</li>
+                    <li><strong>Simplicity:</strong> A clean, intuitive interface that anyone can use without a learning curve.</li>
+                    <li><strong>Transparency:</strong> Our security practices are open and clearly documented.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

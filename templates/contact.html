@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact - KeyGuard{% endblock %}
+
+{% block content %}
+<section class="page-section section">
+    <div class="container">
+        <div class="section-heading animate-in">
+            <h1 class="page-title">Contact <span class="gradient-text">Us</span></h1>
+            <p class="section-subtitle">Have a question, feedback, or a security concern? We'd love to hear from you.</p>
+        </div>
+
+        <div class="contact-layout">
+            <div class="contact-info glass-card animate-in">
+                <h2>Get in Touch</h2>
+                <p>We typically respond within 24–48 hours. For security-related matters, please describe the issue in detail.</p>
+                <div class="contact-method">
+                    <span class="contact-icon">📧</span>
+                    <div>
+                        <strong>Email</strong>
+                        <span>support@keyguard.example</span>
+                    </div>
+                </div>
+                <div class="contact-method">
+                    <span class="contact-icon">🌐</span>
+                    <div>
+                        <strong>Website</strong>
+                        <span>www.keyguard.example</span>
+                    </div>
+                </div>
+                <div class="contact-method">
+                    <span class="contact-icon">💬</span>
+                    <div>
+                        <strong>Response Time</strong>
+                        <span>24–48 hours</span>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form glass-card animate-in" id="contactForm" novalidate>
+                <div class="form-group">
+                    <label for="contactName">Your Name</label>
+                    <input type="text" id="contactName" name="name" placeholder="Jane Doe" required autocomplete="name">
+                </div>
+                <div class="form-group">
+                    <label for="contactEmail">Email Address</label>
+                    <input type="email" id="contactEmail" name="email" placeholder="you@example.com" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="contactSubject">Subject</label>
+                    <input type="text" id="contactSubject" name="subject" placeholder="How can we help?" required>
+                </div>
+                <div class="form-group">
+                    <label for="contactMessage">Message</label>
+                    <textarea id="contactMessage" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('contactForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const form = this;
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
+    const btn = form.querySelector('button[type="submit"]');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    setTimeout(() => {
+        btn.textContent = 'Send Message';
+        btn.disabled = false;
+        form.reset();
+        window.showToast('Message sent successfully! We\u2019ll get back to you soon.', 'success');
+    }, 1200);
+});
+</script>
+{% endblock %}

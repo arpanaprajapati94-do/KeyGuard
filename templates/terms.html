@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Terms of Service - KeyGuard{% endblock %}
+
+{% block content %}
+<section class="page-section section">
+    <div class="container narrow">
+        <div class="section-heading animate-in">
+            <h1 class="page-title">Terms of <span class="gradient-text">Service</span></h1>
+            <p class="section-subtitle">Last updated: January 2025</p>
+        </div>
+
+        <div class="legal-content glass-card animate-in">
+            <p>Welcome to KeyGuard. By accessing or using our website, you agree to be bound by these Terms of Service. Please read them carefully.</p>
+
+            <h2>Acceptance of Terms</h2>
+            <p>By using KeyGuard, you acknowledge that you have read, understood, and agree to be bound by these terms. If you do not agree with any part of these terms, you should not use our services.</p>
+
+            <h2>Use of the Service</h2>
+            <p>KeyGuard provides a free password generation tool. You agree to use this service for lawful purposes only. You are solely responsible for how you use the passwords generated and for protecting them.</p>
+
+            <h2>No Warranty</h2>
+            <p>The service is provided "as is" and "as available" without warranties of any kind, either express or implied, including but not limited to implied warranties of merchantability and fitness for a particular purpose. While we use industry-standard cryptographic methods, we cannot guarantee that any password is completely uncrackable.</p>
+
+            <h2>Limitation of Liability</h2>
+            <p>In no event shall KeyGuard, its owners, or contributors be liable for any direct, indirect, incidental, special, consequential, or punitive damages arising out of or related to your use of the service.</p>
+
+            <h2>Intellectual Property</h2>
+            <p>All content, design, logos, and code on KeyGuard are the property of KeyGuard and are protected by applicable intellectual property laws. You may not reproduce, distribute, or create derivative works without prior written consent.</p>
+
+            <h2>Prohibited Activities</h2>
+            <p>You agree not to use the service for any unlawful purpose, to attempt to gain unauthorized access to the service, to disrupt the service, or to use automated tools that overload the servers.</p>
+
+            <h2>Modification of Terms</h2>
+            <p>We reserve the right to modify these terms at any time. Changes will be posted on this page, and continued use of the service constitutes acceptance of the revised terms.</p>
+
+            <h2>Governing Law</h2>
+            <p>These terms are governed by and construed in accordance with the laws of the jurisdiction in which KeyGuard operates, without regard to conflict of law principles.</p>
+
+            <h2>Contact</h2>
+            <p>If you have any questions about these Terms of Service, please <a href="{% url 'contact' %}">contact us</a>.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

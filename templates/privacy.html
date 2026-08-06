@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Privacy Policy - KeyGuard{% endblock %}
+
+{% block content %}
+<section class="page-section section">
+    <div class="container narrow">
+        <div class="section-heading animate-in">
+            <h1 class="page-title">Privacy <span class="gradient-text">Policy</span></h1>
+            <p class="section-subtitle">Last updated: January 2025</p>
+        </div>
+
+        <div class="legal-content glass-card animate-in">
+            <p>At KeyGuard, your privacy is our top priority. This Privacy Policy explains how we handle your information when you use our services.</p>
+
+            <h2>Information We Collect</h2>
+            <p>KeyGuard is designed with a privacy-first approach. We do <strong>not</strong> collect, store, or transmit any personal information. Passwords generated on our platform exist only in your browser session and are never sent to or stored on any server.</p>
+
+            <h2>Password Generation</h2>
+            <p>All password generation is performed using Python's cryptographically secure <code>secrets</code> module. Generated passwords are not stored, logged, or retained in any form. Your password history is maintained only in your browser's memory during your current session and is cleared when you close the page or click "Clear History".</p>
+
+            <h2>Cookies</h2>
+            <p>We do not use tracking cookies. The only browser storage we use is <code>localStorage</code> to remember your theme preference (dark or light mode) so we can provide a consistent experience.</p>
+
+            <h2>Third-Party Services</h2>
+            <p>We may use third-party services for hosting and analytics, such as Google Fonts for typography. These services may process anonymized data in accordance with their own privacy policies. We do not sell or share any personal data.</p>
+
+            <h2>Data Security</h2>
+            <p>We implement appropriate technical and organizational measures to protect the integrity and security of our platform. Since we collect no personal data, there is no personal information at risk of unauthorized access.</p>
+
+            <h2>Children's Privacy</h2>
+            <p>Our service is not directed to children under 13, and we do not knowingly collect information from children.</p>
+
+            <h2>Changes to This Policy</h2>
+            <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date. We encourage you to review this policy periodically.</p>
+
+            <h2>Contact Us</h2>
+            <p>If you have any questions about this Privacy Policy, please <a href="{% url 'contact' %}">contact us</a>.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

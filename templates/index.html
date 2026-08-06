@@ -1,0 +1,497 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}KeyGuard - Password Security Toolkit{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero section" id="home">
+    <div class="container hero-inner">
+        <div class="floating-icons" aria-hidden="true">
+            <span class="fi fi-1">🛡️</span>
+            <span class="fi fi-2">🔒</span>
+            <span class="fi fi-3">🔑</span>
+            <span class="fi fi-4">🔐</span>
+        </div>
+        <div class="hero-content animate-in">
+            <span class="hero-badge">🔐 <span class="badge-text">Secure • Private • Free</span></span>
+            <h1 class="hero-title">Protect Your <span class="gradient-text">Digital Identity</span></h1>
+            <p class="hero-subtitle"><span id="typedText"></span><span class="typed-cursor">|</span></p>
+            <p class="hero-subtip">Generate military-grade passwords in seconds.</p>
+            <div class="hero-actions">
+                <a href="#generator" class="btn btn-primary btn-lg">⚡ Generate Password</a>
+                <a href="#audit" class="btn btn-ghost btn-lg">🔍 Audit Your Password</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-value" data-count="100">0K+</span>
+                    <span class="stat-label">Passwords Generated</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">256-bit</span>
+                    <span class="stat-label">Secure Randomness</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">100%</span>
+                    <span class="stat-label">Privacy First</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">24/7</span>
+                    <span class="stat-label">Available</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- View Mode Toggle -->
+<section class="section tool-switch-section">
+    <div class="container">
+        <div class="tool-switch glass-card animate-in" role="tablist" aria-label="Tool selection">
+            <button class="tool-btn active" data-tool="generator" role="tab" aria-selected="true">⚡ Password Generator</button>
+            <button class="tool-btn" data-tool="audit" role="tab" aria-selected="false">🔍 Password Audit</button>
+            <button class="tool-btn" data-tool="passphrase" role="tab" aria-selected="false">🔑 Passphrase</button>
+        </div>
+    </div>
+</section>
+
+<!-- Password Generator Section -->
+<section class="section generator-section" id="generator">
+    <div class="container">
+        <div class="section-heading animate-in">
+            <h2 class="section-title">Password <span class="gradient-text">Generator</span></h2>
+            <p class="section-subtitle">Customize your password options and generate a secure password instantly.</p>
+        </div>
+
+        <div class="generator-card glass-card animate-in">
+            <!-- Generator Presets -->
+            <div class="presets-section">
+                <span class="option-label">Quick Presets</span>
+                <div class="preset-grid">
+                    <button class="preset-btn" data-preset="banking">🏦 Banking</button>
+                    <button class="preset-btn" data-preset="email">📧 Email</button>
+                    <button class="preset-btn" data-preset="gaming">🎮 Gaming</button>
+                    <button class="preset-btn" data-preset="social">💬 Social</button>
+                    <button class="preset-btn" data-preset="developer">💻 Developer</button>
+                    <button class="preset-btn" data-preset="wifi">📶 WiFi</button>
+                </div>
+            </div>
+
+            <div class="generator-layout">
+                <!-- Options Panel -->
+                <div class="options-panel">
+                    <!-- Length Slider -->
+                    <div class="option-group">
+                        <div class="option-label-row">
+                            <label for="lengthSlider" class="option-label">Password Length</label>
+                            <span class="length-value" id="lengthValue">16</span>
+                        </div>
+                        <input type="range" id="lengthSlider" min="8" max="64" value="16" aria-label="Password length" class="slider">
+                        <div class="slider-labels">
+                            <span>8</span>
+                            <span>64</span>
+                        </div>
+                    </div>
+
+                    <!-- Character Options -->
+                    <div class="option-group">
+                        <span class="option-label">Character Options</span>
+                        <div class="checkbox-grid">
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="useUpper" checked>
+                                <span class="checkbox-box" aria-hidden="true"></span>
+                                <span class="checkbox-text">Uppercase <small>A-Z</small></span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="useLower" checked>
+                                <span class="checkbox-box" aria-hidden="true"></span>
+                                <span class="checkbox-text">Lowercase <small>a-z</small></span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="useNumbers" checked>
+                                <span class="checkbox-box" aria-hidden="true"></span>
+                                <span class="checkbox-text">Numbers <small>0-9</small></span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="useSymbols" checked>
+                                <span class="checkbox-box" aria-hidden="true"></span>
+                                <span class="checkbox-text">Symbols <small>!@#$</small></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Exclusion Options -->
+                    <div class="option-group">
+                        <span class="option-label">Exclusion Options</span>
+                        <div class="checkbox-grid">
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="excludeSimilar">
+                                <span class="checkbox-box" aria-hidden="true"></span>
+                                <span class="checkbox-text">Exclude Similar <small>Il1O0o</small></span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="excludeAmbiguous">
+                                <span class="checkbox-box" aria-hidden="true"></span>
+                                <span class="checkbox-text">Exclude Ambiguous <small>{}[]()/\</small></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Multiple Passwords -->
+                    <div class="option-group">
+                        <div class="option-label-row">
+                            <label for="passwordCount" class="option-label">Number of Passwords</label>
+                            <span class="length-value" id="countValue">1</span>
+                        </div>
+                        <input type="range" id="passwordCount" min="1" max="10" value="1" aria-label="Number of passwords" class="slider">
+                        <div class="slider-labels">
+                            <span>1</span>
+                            <span>10</span>
+                        </div>
+                    </div>
+
+                    <button id="generateBtn" class="btn btn-primary btn-block">⚡ Generate Password</button>
+
+                    <!-- Security Tip -->
+                    <div class="tip-box" id="tipBox">
+                        <span class="tip-icon">💡</span>
+                        <span class="tip-text" id="tipText">Never reuse the same password for multiple accounts.</span>
+                    </div>
+                </div>
+
+                <!-- Output Panel -->
+                <div class="output-panel">
+                    <div class="output-header">
+                        <h3 class="output-title">Your Password</h3>
+                        <span class="char-count" id="charCount">16 characters</span>
+                    </div>
+
+                    <div class="password-display" id="passwordDisplay">
+                        <span id="passwordText" class="password-text">Click Generate to create a secure password</span>
+                        <div class="password-actions">
+                            <button id="copyBtn" class="icon-btn" aria-label="Copy password to clipboard" title="Copy">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            </button>
+                            <button id="toggleBtn" class="icon-btn" aria-label="Show or hide password" title="Show/Hide">
+                                <svg class="eye-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                <svg class="eye-closed" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                            </button>
+                            <button id="regenerateBtn" class="icon-btn" aria-label="Regenerate password" title="Regenerate">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                            </button>
+                            <button id="exportBtn" class="icon-btn" aria-label="Export password to text file" title="Export TXT">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Strength Meter -->
+                    <div class="strength-section">
+                        <div class="strength-header">
+                            <span class="strength-label">Password Strength</span>
+                            <span class="strength-value" id="strengthLabel">Not Generated</span>
+                        </div>
+                        <div class="strength-bar">
+                            <div class="strength-bar-fill" id="strengthBar" data-level="0"></div>
+                        </div>
+                        <div class="strength-metrics">
+                            <div class="metric">
+                                <span class="metric-label">Entropy Score</span>
+                                <span class="metric-value" id="entropyValue">—</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Crack Time</span>
+                                <span class="metric-value" id="crackTimeValue">—</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Security Score</span>
+                                <span class="metric-value" id="securityScore">—</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Rules Checklist -->
+                    <div class="rules-checklist" id="rulesChecklist">
+                        <span class="rules-title">Live Password Checklist</span>
+                        <ul>
+                            <li data-rule="upper"><span class="rule-icon">✗</span> Uppercase (A-Z)</li>
+                            <li data-rule="lower"><span class="rule-icon">✗</span> Lowercase (a-z)</li>
+                            <li data-rule="number"><span class="rule-icon">✗</span> Numbers (0-9)</li>
+                            <li data-rule="symbol"><span class="rule-icon">✗</span> Symbols (!@#$)</li>
+                            <li data-rule="length"><span class="rule-icon">✗</span> 16+ Characters</li>
+                            <li data-rule="entropy"><span class="rule-icon">✗</span> High Entropy</li>
+                        </ul>
+                    </div>
+
+                    <!-- Multiple Passwords Output -->
+                    <div class="multi-output" id="multiOutput" style="display:none;">
+                        <h4 class="multi-title">Generated Passwords</h4>
+                        <div class="multi-list" id="multiList"></div>
+                    </div>
+
+                    <!-- Loading overlay -->
+                    <div class="loading-overlay" id="loadingOverlay" aria-hidden="true">
+                        <div class="loader"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Panel -->
+            <div class="history-section">
+                <div class="history-header">
+                    <h3 class="history-title">📜 Password History <span class="history-hint">(current session)</span></h3>
+                    <button id="clearHistoryBtn" class="btn btn-sm btn-ghost">Clear History</button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <p class="history-empty" id="historyEmpty">No passwords generated yet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Password Audit Section -->
+<section class="section audit-section" id="audit" style="display:none;">
+    <div class="container">
+        <div class="section-heading animate-in">
+            <h2 class="section-title">Password <span class="gradient-text">Audit Tool</span></h2>
+            <p class="section-subtitle">Paste a password below to analyze its security instantly. Nothing is stored.</p>
+        </div>
+
+        <div class="generator-card glass-card animate-in">
+            <div class="audit-form">
+                <label for="auditPassword" class="option-label">Your Password</label>
+                <div class="audit-input-row">
+                    <input type="password" id="auditPassword" class="audit-input" placeholder="Paste a password to analyze..." autocomplete="off">
+                    <button id="auditBtn" class="btn btn-primary">🔍 Analyze</button>
+                </div>
+            </div>
+
+            <div class="audit-results" id="auditResults" style="display:none;">
+                <div class="audit-score-card">
+                    <span class="audit-score-label">Security Score</span>
+                    <div class="audit-score-ring" id="auditScoreRing">
+                        <span class="audit-score-value" id="auditScoreValue">0</span>
+                    </div>
+                    <span class="audit-score-grade" id="auditScoreGrade">Weak</span>
+                </div>
+                <div class="audit-details">
+                    <div class="audit-metric">
+                        <span class="metric-label">Length</span>
+                        <span class="metric-value" id="auditLength">—</span>
+                    </div>
+                    <div class="audit-metric">
+                        <span class="metric-label">Entropy</span>
+                        <span class="metric-value" id="auditEntropy">—</span>
+                    </div>
+                    <div class="audit-metric">
+                        <span class="metric-label">Crack Time</span>
+                        <span class="metric-value" id="auditCrackTime">—</span>
+                    </div>
+                    <div class="audit-metric">
+                        <span class="metric-label">Common Password</span>
+                        <span class="metric-value" id="auditCommon">—</span>
+                    </div>
+                </div>
+                <div class="audit-suggestions">
+                    <span class="rules-title">Suggestions</span>
+                    <ul id="auditSuggestions"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Passphrase Section -->
+<section class="section passphrase-section" id="passphrase" style="display:none;">
+    <div class="container">
+        <div class="section-heading animate-in">
+            <h2 class="section-title">Passphrase <span class="gradient-text">Generator</span></h2>
+            <p class="section-subtitle">Generate memorable yet secure word-based passphrases.</p>
+        </div>
+
+        <div class="generator-card glass-card animate-in">
+            <div class="passphrase-layout">
+                <div class="option-group">
+                    <div class="option-label-row">
+                        <label for="passphraseWords" class="option-label">Number of Words</label>
+                        <span class="length-value" id="passphraseWordCount">5</span>
+                    </div>
+                    <input type="range" id="passphraseWords" min="3" max="8" value="5" aria-label="Number of words" class="slider">
+                </div>
+                <div class="option-group">
+                    <label for="passphraseSeparator" class="option-label">Separator</label>
+                    <input type="text" id="passphraseSeparator" value="-" class="audit-input" maxlength="2" aria-label="Separator character">
+                </div>
+                <button id="passphraseBtn" class="btn btn-primary btn-block">🔑 Generate Passphrase</button>
+                <div class="password-display" id="passphraseDisplay">
+                    <span id="passphraseText" class="password-text">Click to generate a passphrase</span>
+                    <button id="passphraseCopyBtn" class="icon-btn" aria-label="Copy passphrase" title="Copy">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="section features-section" id="features">
+    <div class="container">
+        <div class="section-heading animate-in">
+            <h2 class="section-title">Why Choose <span class="gradient-text">KeyGuard</span></h2>
+            <p class="section-subtitle">Everything you need to create and manage secure passwords.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card glass-card animate-in">
+                <div class="feature-icon">🔒</div>
+                <h3>Bank-Grade Security</h3>
+                <p>Passwords are generated using Python's cryptographically secure secrets module on the server.</p>
+            </div>
+            <div class="feature-card glass-card animate-in">
+                <div class="feature-icon">⚙️</div>
+                <h3>Fully Customizable</h3>
+                <p>Adjust length from 8 to 64 characters and choose exactly which character types to include.</p>
+            </div>
+            <div class="feature-card glass-card animate-in">
+                <div class="feature-icon">📊</div>
+                <h3>Instant Strength Analysis</h3>
+                <p>Get real-time entropy score, security score, and estimated crack time for every password.</p>
+            </div>
+            <div class="feature-card glass-card animate-in">
+                <div class="feature-icon">🔍</div>
+                <h3>Password Audit</h3>
+                <p>Analyze any existing password for strength, entropy, crack time, and improvement suggestions.</p>
+            </div>
+            <div class="feature-card glass-card animate-in">
+                <div class="feature-icon">🔑</div>
+                <h3>Passphrase Generator</h3>
+                <p>Generate memorable word-based passphrases that are both secure and easy to remember.</p>
+            </div>
+            <div class="feature-card glass-card animate-in">
+                <div class="feature-icon">🛡️</div>
+                <h3>Privacy First</h3>
+                <p>No passwords are ever stored on our servers. Your data stays entirely within your browser.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Security Tips Section -->
+<section class="section security-section" id="security">
+    <div class="container">
+        <div class="section-heading animate-in">
+            <h2 class="section-title">Security <span class="gradient-text">Best Practices</span></h2>
+            <p class="section-subtitle">Why strong passwords matter and how to keep your accounts safe.</p>
+        </div>
+        <div class="security-grid">
+            <div class="security-card glass-card animate-in">
+                <div class="security-icon">💡</div>
+                <h3>Why Strong Passwords Matter</h3>
+                <p>Weak passwords are the primary cause of data breaches. Hackers use automated tools to crack simple passwords in seconds, gaining access to your email, banking, and social accounts.</p>
+                <ul class="security-list">
+                    <li>82% of breaches involve human error</li>
+                    <li>Weak passwords can be cracked in under a second</li>
+                    <li>Reused passwords compromise multiple accounts</li>
+                </ul>
+            </div>
+            <div class="security-card glass-card animate-in">
+                <div class="security-icon">✅</div>
+                <h3>Password Best Practices</h3>
+                <p>Follow these proven practices to keep your accounts secure:</p>
+                <ul class="security-list">
+                    <li>Use at least 12–16 characters</li>
+                    <li>Mix uppercase, lowercase, numbers and symbols</li>
+                    <li>Use a unique password for every account</li>
+                    <li>Enable two-factor authentication</li>
+                    <li>Use a reputable password manager</li>
+                </ul>
+            </div>
+            <div class="security-card glass-card animate-in">
+                <div class="security-icon">🚫</div>
+                <h3>Common Mistakes to Avoid</h3>
+                <p>Avoid these common password pitfalls that put your data at risk:</p>
+                <ul class="security-list">
+                    <li>Using passwords like "123456" or "password"</li>
+                    <li>Reusing the same password across sites</li>
+                    <li>Using personal info like birthdays or names</li>
+                    <li>Sharing passwords via email or messages</li>
+                    <li>Ignoring data breach notifications</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="section faq-section" id="faq">
+    <div class="container">
+        <div class="section-heading animate-in">
+            <h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2>
+            <p class="section-subtitle">Answers to common questions about KeyGuard.</p>
+        </div>
+        <div class="faq-list">
+            <div class="faq-item glass-card animate-in">
+                <button class="faq-question" aria-expanded="false">
+                    <span>Is KeyGuard really secure?</span>
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Yes. Passwords are generated using Python's cryptographically secure secrets module, which provides the highest level of randomness suitable for security applications. Passwords are never stored on our servers.</p>
+                </div>
+            </div>
+            <div class="faq-item glass-card animate-in">
+                <button class="faq-question" aria-expanded="false">
+                    <span>Are my passwords stored anywhere?</span>
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Absolutely not. Generated passwords exist only in your browser during your current session. Once you close the page, they are gone. Your password history is stored only in your browser's memory and can be cleared anytime.</p>
+                </div>
+            </div>
+            <div class="faq-item glass-card animate-in">
+                <button class="faq-question" aria-expanded="false">
+                    <span>What is a good password length?</span>
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>We recommend at least 16 characters for strong security. Longer passwords with a mix of character types provide exponentially more possible combinations, making them far harder to crack.</p>
+                </div>
+            </div>
+            <div class="faq-item glass-card animate-in">
+                <button class="faq-question" aria-expanded="false">
+                    <span>What is a passphrase?</span>
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>A passphrase is a sequence of random words joined by separators. It's more memorable than a random character string while remaining highly secure due to the large number of possible combinations.</p>
+                </div>
+            </div>
+            <div class="faq-item glass-card animate-in">
+                <button class="faq-question" aria-expanded="false">
+                    <span>Can I use KeyGuard offline?</span>
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>KeyGuard is a web application that requires an active connection to function. However, all generation happens efficiently on our server, and your password history is kept only in your session.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section cta-section">
+    <div class="container">
+        <div class="cta-card glass-card animate-in">
+            <h2>Ready to create a <span class="gradient-text">stronger password</span>?</h2>
+            <p>Start generating secure passwords in seconds. It's free, private, and takes less than a minute.</p>
+            <a href="#generator" class="btn btn-primary btn-lg">⚡ Generate Now</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/password.js' %}"></script>
+{% endblock %}

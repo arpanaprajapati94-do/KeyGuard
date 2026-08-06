@@ -1,0 +1,17 @@
+"""
+URL configuration for the generator application.
+"""
+from django.urls import path
+
+from . import views
+
+urlpatterns = [
+    path('', views.home, name='home'),
+    path('about/', views.about, name='about'),
+    path('contact/', views.contact, name='contact'),
+    path('privacy/', views.privacy, name='privacy'),
+    path('terms/', views.terms, name='terms'),
+    path('generate/', views.generate_password_view, name='generate_password'),
+    path('audit/', views.audit_password_view, name='audit_password'),
+    path('passphrase/', views.generate_passphrase_view, name='generate_passphrase'),
+]
