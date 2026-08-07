@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login - KeyGuard{% endblock %}
+
+{% block content %}
+<section class="page-section section auth-section">
+    <div class="container">
+        <div class="auth-card glass-card animate-in">
+            <!-- Logo -->
+            <div class="auth-logo">
+                <span class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2 L20 5 v6 c0 5-3.5 9-8 11 C7.5 20 4 16 4 11 V5 z"></path>
+                        <circle cx="12" cy="10" r="2.5"></circle>
+                        <path d="M12 12.5 l-1 2.5 h2 z"></path>
+                    </svg>
+                </span>
+            </div>
+
+            <h1 class="auth-title">Welcome <span class="gradient-text">Back</span></h1>
+            <p class="auth-subtitle">Log in to continue to your secure dashboard.</p>
+
+            <form class="auth-form" id="loginForm" novalidate>
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" name="email" placeholder="you@example.com" required autocomplete="email">
+                    <span class="field-error" id="loginEmailError">Please enter a valid email address.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <div class="password-field">
+                        <input type="password" id="loginPassword" name="password" placeholder="Enter your password" required autocomplete="current-password" minlength="6">
+                        <button type="button" class="password-toggle" id="loginTogglePw" aria-label="Show or hide password">
+                            <svg class="eye-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            <svg class="eye-closed" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                        </button>
+                    </div>
+                    <span class="field-error" id="loginPasswordError">Password is required.</span>
+                </div>
+
+                <div class="auth-options">
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="checkbox-box" aria-hidden="true"></span>
+                        <span class="checkbox-text">Remember Me</span>
+                    </label>
+                    <a href="#" class="auth-link">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn">Log In</button>
+            </form>
+
+            <div class="auth-divider"><span>or continue with</span></div>
+
+            <div class="auth-social">
+                <button type="button" class="btn btn-ghost btn-social" aria-label="Continue with Google">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M21.35 11.1H12v3.9h5.35c-.55 2.3-2.55 3.9-5.35 3.9-3.2 0-5.8-2.6-5.8-5.8s2.6-5.8 5.8-5.8c1.45 0 2.75.55 3.75 1.45l2.9-2.9C16.85 3.8 14.6 3 12 3 7.05 3 3 7.05 3 12s4.05 9 9 9c4.45 0 8.35-3.15 8.35-8.75 0-.6-.05-1.05-.15-1.5z"/></svg>
+                    Continue with Google
+                </button>
+                <button type="button" class="btn btn-ghost btn-social" aria-label="Continue with GitHub">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.07 3.29 9.37 7.86 10.89.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.75 2.68 1.25 3.33.95.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.68.8.56C20.72 21.36 24 17.06 24 12 24 5.65 18.85.5 12 .5z"/></svg>
+                    Continue with GitHub
+                </button>
+            </div>
+
+            <p class="auth-switch">Don't have an account? <a href="{% url 'signup' %}">Sign Up</a></p>
+
+            <div class="auth-demo-note">
+                <span class="auth-demo-icon">🔐</span>
+                Demo Interface Only. Authentication is not implemented in this version.
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('loginForm');
+    const email = document.getElementById('loginEmail');
+    const password = document.getElementById('loginPassword');
+    const emailError = document.getElementById('loginEmailError');
+    const passwordError = document.getElementById('loginPasswordError');
+    const submitBtn = document.getElementById('loginSubmitBtn');
+    const togglePw = document.getElementById('loginTogglePw');
+
+    // Show/Hide password
+    togglePw.addEventListener('click', function () {
+        const isHidden = password.type === 'password';
+        password.type = isHidden ? 'text' : 'password';
+        togglePw.querySelector('.eye-open').style.display = isHidden ? 'none' : 'block';
+        togglePw.querySelector('.eye-closed').style.display = isHidden ? 'block' : 'none';
+    });
+
+    function validateEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    }
+
+    function validate() {
+        let valid = true;
+        if (!validateEmail(email.value)) {
+            emailError.style.display = 'block';
+            email.classList.add('input-error');
+            valid = false;
+        } else {
+            emailError.style.display = 'none';
+            email.classList.remove('input-error');
+        }
+        if (password.value.length < 6) {
+            passwordError.textContent = 'Password must be at least 6 characters.';
+            passwordError.style.display = 'block';
+            password.classList.add('input-error');
+            valid = false;
+        } else {
+            passwordError.style.display = 'none';
+            password.classList.remove('input-error');
+        }
+        submitBtn.disabled = !valid;
+        return valid;
+    }
+
+    email.addEventListener('input', validate);
+    password.addEventListener('input', validate);
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (validate()) {
+            const btn = form.querySelector('button[type="submit"]');
+            btn.textContent = 'Logging in...';
+            btn.disabled = true;
+            setTimeout(function () {
+                btn.textContent = 'Log In';
+                btn.disabled = false;
+                form.reset();
+                window.showToast('Logged in successfully! (Demo)', 'success');
+            }, 1200);
+        }
+    });
+
+    // Initial state
+    submitBtn.disabled = true;
+});
+</script>
+{% endblock %}

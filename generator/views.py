@@ -49,6 +49,16 @@ def custom_404(request, exception=None):
     return _render(request, '404.html', status=404)
 
 
+def login(request):
+    """Render the Login page (UI demonstration only, no authentication)."""
+    return _render(request, 'login.html', active_page='login')
+
+
+def signup(request):
+    """Render the Signup page (UI demonstration only, no authentication)."""
+    return _render(request, 'signup.html', active_page='signup')
+
+
 def _parse_bool(value, default=False):
     """Safely parse a boolean query parameter."""
     if value is None:

@@ -14,4 +14,7 @@ urlpatterns = [
     path('generate/', views.generate_password_view, name='generate_password'),
     path('audit/', views.audit_password_view, name='audit_password'),
     path('passphrase/', views.generate_passphrase_view, name='generate_passphrase'),
+    path('login/', views.login, name='login'),
+    path('signup/', views.signup, name='signup'),
 ]
+

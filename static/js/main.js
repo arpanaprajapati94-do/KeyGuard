@@ -11,12 +11,15 @@
     const root = document.documentElement;
     const STORAGE_KEY = 'keyguard-theme';
 
-    // Set initial theme from localStorage or default to dark
+// Set initial theme from localStorage or default to dark
     function initTheme() {
         const savedTheme = localStorage.getItem(STORAGE_KEY);
         const theme = savedTheme || 'dark';
         root.setAttribute('data-theme', theme);
     }
+
+    // Apply saved theme on page load (restores persistent preference)
+    initTheme();
 
     function toggleTheme() {
         const current = root.getAttribute('data-theme');
