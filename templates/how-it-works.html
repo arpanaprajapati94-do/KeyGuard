@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}How It Works - KeyGuard{% endblock %}
+
+{% block content %}
+<section class="page-section section">
+    <div class="container narrow">
+        <div class="section-heading animate-in">
+            <h1 class="page-title">How It <span class="gradient-text">Works</span></h1>
+            <p class="section-subtitle">Everything you need to know about KeyGuard's security and privacy.</p>
+        </div>
+
+        <div class="legal-content glass-card animate-in">
+            <h2>🔐 How Passwords Are Generated</h2>
+            <p>KeyGuard generates passwords entirely on the server using Python's <strong>cryptographically secure <code>secrets</code> module</strong>. This is the same standard used by security professionals and is suitable for generating passwords, authentication tokens, and other sensitive data.</p>
+            <p>Each password is created using <strong>cryptographically strong random numbers</strong>, making them unpredictable and resistant to brute-force attacks. No password is ever stored, logged, or transmitted to any third party.</p>
+
+            <h2>🧮 What Is Entropy?</h2>
+            <p><strong>Entropy</strong> measures the unpredictability of a password in <strong>bits</strong>. Higher entropy means more possible combinations, making the password exponentially harder to crack.</p>
+            <p>The formula is: <code>entropy = length × log₂(charset size)</code></p>
+            <ul>
+                <li><strong>Weak</strong> (&lt; 45 bits) — Easily cracked</li>
+                <li><strong>Medium</strong> (45–59 bits) — Moderate protection</li>
+                <li><strong>Strong</strong> (60–79 bits) — Good for most accounts</li>
+                <li><strong>Very Strong</strong> (≥ 80 bits) — Excellent protection</li>
+            </ul>
+
+            <h2>⏱️ Crack Time Estimation</h2>
+            <p>Crack time estimates how long it would take a powerful computer to try every possible combination. We assume an attacker can try <strong>10 billion guesses per second</strong>. Longer passwords with mixed character types take exponentially longer to crack.</p>
+
+            <h2>🔍 Password Audit</h2>
+            <p>Our audit tool analyzes existing passwords for:</p>
+            <ul>
+                <li>Length and character variety</li>
+                <li>Estimated entropy and crack time</li>
+                <li>Common/breached password detection</li>
+                <li>Personalized improvement suggestions</li>
+            </ul>
+            <p><strong>Your password is never stored or logged.</strong> The analysis is performed in real-time and discarded immediately.</p>
+
+            <h2>🔑 Passphrase Generator</h2>
+            <p>Passphrases use random words joined by separators (e.g., <code>tiger-cobalt-rain-ember</code>). They're easier to remember than random characters while remaining highly secure due to the large number of possible word combinations.</p>
+
+            <h2>🛡️ Privacy & Security</h2>
+            <ul>
+                <li><strong>No database:</strong> Generated passwords exist only in your browser session.</li>
+                <li><strong>No tracking:</strong> We don't use analytics cookies or tracking scripts.</li>
+                <li><strong>No passwords stored:</strong> Nothing is saved on our servers.</li>
+                <li><strong>HTTPS only:</strong> All traffic is encrypted in production.</li>
+                <li><strong>CSRF protected:</strong> All form submissions include CSRF tokens.</li>
+            </ul>
+
+            <h2>⚙️ Technical Details</h2>
+            <ul>
+                <li><strong>Backend:</strong> Python 3.14, Django 6.1</li>
+                <li><strong>Randomness:</strong> Python <code>secrets</code> module (OS-level CSPRNG)</li>
+                <li><strong>Frontend:</strong> Vanilla JavaScript, no external dependencies</li>
+                <li><strong>Hosting:</strong> Deployed on Render with WhiteNoise static serving</li>
+            </ul>
+        </div>
+    </div>
+</section>
+{% endblock %}

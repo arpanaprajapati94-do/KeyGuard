@@ -6,7 +6,7 @@ cryptographically secure ``secrets`` module. No passwords are stored
 in a database or session.
 """
 
-from django.http import JsonResponse
+from django.http import JsonResponse, HttpResponse
 from django.shortcuts import render
 
 from . import utils
@@ -59,6 +59,38 @@ def signup(request):
     return _render(request, 'signup.html', active_page='signup')
 
 
+def how_it_works(request):
+    """Render the How It Works / Security page."""
+    return _render(request, 'how-it-works.html', active_page='how_it_works')
+
+
+def robots_txt(request):
+    """Serve robots.txt."""
+    return HttpResponse(
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /admin/\n"
+        "Sitemap: https://keyguard.app/sitemap.xml\n",
+        content_type="text/plain"
+    )
+
+
+def sitemap_xml(request):
+    """Serve sitemap.xml."""
+    return HttpResponse(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        '  <url><loc>https://keyguard.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>\n'
+        '  <url><loc>https://keyguard.app/about/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>\n'
+        '  <url><loc>https://keyguard.app/how-it-works/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>\n'
+        '  <url><loc>https://keyguard.app/contact/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>\n'
+        '  <url><loc>https://keyguard.app/privacy/</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>\n'
+        '  <url><loc>https://keyguard.app/terms/</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>\n'
+        '</urlset>',
+        content_type="application/xml"
+    )
+
+
 def _parse_bool(value, default=False):
     """Safely parse a boolean query parameter."""
     if value is None:
@@ -79,15 +111,14 @@ def audit_password_view(request):
     """
     Handle password audit requests.
 
-    Accepts a password via GET/POST parameter ``password`` and returns
+    Accepts a password via POST parameter ``password`` and returns
     JSON with a comprehensive security analysis (strength, entropy,
     crack time, security score, common-password detection, suggestions).
     """
-    if request.method not in ('GET', 'POST'):
+    if request.method != 'POST':
         return JsonResponse({'error': 'Method not allowed'}, status=405)
 
-    params = request.GET if request.method == 'GET' else request.POST
-    password = params.get('password', '')
+    password = request.POST.get('password', '')
 
     result = utils.audit_password(password)
     return JsonResponse(result)
@@ -112,6 +143,27 @@ def generate_passphrase_view(request):
 
     passphrase = utils.generate_passphrase(word_count, separator)
     return JsonResponse({'passphrase': passphrase})
+
+
+def _calculate_security_score(password, entropy):
+    """Calculate a 0-100 security score for a password."""
+    if not password:
+        return 0
+    score = 0
+    length = len(password)
+    score += min(30, length * 2)
+    if any(c.isupper() for c in password):
+        score += 10
+    if any(c.islower() for c in password):
+        score += 10
+    if any(c.isdigit() for c in password):
+        score += 10
+    if any(c in utils.SYMBOLS for c in password):
+        score += 15
+    score += min(15, int(entropy) // 6)
+    if len(set(password)) < 0.6 * length and length >= 8:
+        score -= 10
+    return max(0, min(100, score))
 
 
 def generate_password_view(request):
@@ -168,6 +220,7 @@ def generate_password_view(request):
     entropy = utils.calculate_entropy(length, pool_size)
     label, level = utils.classify_strength(entropy)
     crack_time = utils.estimate_crack_time(entropy)
+    score = _calculate_security_score(passwords[0], entropy)
 
     return JsonResponse({
         'passwords': passwords,
@@ -178,4 +231,5 @@ def generate_password_view(request):
         'strength_level': level,
         'crack_time': crack_time,
         'pool_size': pool_size,
+        'score': score,
     })

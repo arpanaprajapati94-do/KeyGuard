@@ -8,6 +8,7 @@ from . import views
 urlpatterns = [
     path('', views.home, name='home'),
     path('about/', views.about, name='about'),
+    path('how-it-works/', views.how_it_works, name='how_it_works'),
     path('contact/', views.contact, name='contact'),
     path('privacy/', views.privacy, name='privacy'),
     path('terms/', views.terms, name='terms'),
@@ -16,5 +17,7 @@ urlpatterns = [
     path('passphrase/', views.generate_passphrase_view, name='generate_passphrase'),
     path('login/', views.login, name='login'),
     path('signup/', views.signup, name='signup'),
+    path('robots.txt', views.robots_txt, name='robots_txt'),
+    path('sitemap.xml', views.sitemap_xml, name='sitemap_xml'),
 ]
 

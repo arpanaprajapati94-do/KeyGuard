@@ -71,7 +71,49 @@
         let currentPassword = '';
         let isHidden = false;
         let history = [];
-        const MAX_HISTORY = 20;
+        let favorites = [];
+        const MAX_HISTORY = 50;
+        const MAX_FAVORITES = 20;
+        const STORAGE_KEYS = {
+            HISTORY: 'keyguard-history',
+            FAVORITES: 'keyguard-favorites',
+            SOUNDS: 'keyguard-sounds-enabled'
+        };
+
+        // ----- Storage -----
+        function loadFromStorage() {
+            try {
+                const savedHistory = localStorage.getItem(STORAGE_KEYS.HISTORY);
+                if (savedHistory) {
+                    history = JSON.parse(savedHistory);
+                }
+                const savedFavorites = localStorage.getItem(STORAGE_KEYS.FAVORITES);
+                if (savedFavorites) {
+                    favorites = JSON.parse(savedFavorites);
+                }
+            } catch (e) {
+                console.warn('Failed to load from localStorage:', e);
+            }
+        }
+
+        function saveHistory() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(history));
+            } catch (e) {
+                console.warn('Failed to save history:', e);
+            }
+        }
+
+        function saveFavorites() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.FAVORITES, JSON.stringify(favorites));
+            } catch (e) {
+                console.warn('Failed to save favorites:', e);
+            }
+        }
+
+        // Load persisted data
+        loadFromStorage();
 
         // Security tips
         const TIPS = [
@@ -90,11 +132,15 @@
         // Generator presets
         const PRESETS = {
             banking: { length: 20, upper: true, lower: true, numbers: true, symbols: true, similar: true, ambiguous: false },
+            bank: { length: 24, upper: true, lower: true, numbers: true, symbols: true, similar: true, ambiguous: false },
             email: { length: 16, upper: true, lower: true, numbers: true, symbols: true, similar: false, ambiguous: false },
             gaming: { length: 18, upper: true, lower: true, numbers: true, symbols: true, similar: false, ambiguous: false },
             social: { length: 14, upper: true, lower: true, numbers: true, symbols: false, similar: false, ambiguous: false },
             developer: { length: 24, upper: true, lower: true, numbers: true, symbols: true, similar: true, ambiguous: true },
-            wifi: { length: 16, upper: true, lower: true, numbers: true, symbols: true, similar: true, ambiguous: true }
+            wifi: { length: 16, upper: true, lower: true, numbers: true, symbols: true, similar: true, ambiguous: true },
+            crypto: { length: 32, upper: true, lower: true, numbers: true, symbols: true, similar: true, ambiguous: true },
+            medical: { length: 20, upper: true, lower: true, numbers: true, symbols: false, similar: false, ambiguous: false },
+            work: { length: 22, upper: true, lower: true, numbers: true, symbols: true, similar: true, ambiguous: false }
         };
 
         // ----- Utility: get current options -----
@@ -179,7 +225,7 @@
             // Metrics
             entropyValue.textContent = data.entropy + ' bits';
             crackTimeValue.textContent = data.crack_time || '—';
-            securityScore.textContent = (data.strength_level * 25) + '%';
+            securityScore.textContent = (data.score || 0) + '%';
 
             // Multiple passwords
             if (data.passwords && data.passwords.length > 1) {
@@ -255,6 +301,7 @@
             if (history.length > MAX_HISTORY) {
                 history = history.slice(0, MAX_HISTORY);
             }
+            saveHistory();
             renderHistory();
         }
 
@@ -283,7 +330,17 @@
                     copyToClipboard(pwd);
                 });
 
+                const fav = document.createElement('button');
+                fav.className = 'icon-btn fav-btn';
+                fav.setAttribute('aria-label', 'Add to favorites');
+                fav.title = 'Favorite';
+                fav.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>';
+                fav.addEventListener('click', function () {
+                    toggleFavorite(pwd);
+                });
+
                 actions.appendChild(copy);
+                actions.appendChild(fav);
                 item.appendChild(actions);
                 historyList.appendChild(item);
             });
@@ -291,12 +348,86 @@
 
         function clearHistory() {
             history = [];
+            saveHistory();
             renderHistory();
             window.showToast('History cleared', 'info');
         }
 
         if (clearHistoryBtn) {
             clearHistoryBtn.addEventListener('click', clearHistory);
+        }
+
+        const clearFavoritesBtn = document.getElementById('clearFavoritesBtn');
+        function clearFavorites() {
+            favorites = [];
+            saveFavorites();
+            renderFavorites();
+            window.showToast('Favorites cleared', 'info');
+        }
+        if (clearFavoritesBtn) {
+            clearFavoritesBtn.addEventListener('click', clearFavorites);
+        }
+
+        // ----- Favorites -----
+        function toggleFavorite(password) {
+            const index = favorites.indexOf(password);
+            if (index > -1) {
+                favorites.splice(index, 1);
+                window.showToast('Removed from favorites', 'info');
+            } else {
+                if (favorites.length >= MAX_FAVORITES) {
+                    window.showToast('Favorites limit reached (' + MAX_FAVORITES + ')', 'error');
+                    return;
+                }
+                favorites.unshift(password);
+                window.showToast('Added to favorites', 'success');
+            }
+            saveFavorites();
+            renderFavorites();
+        }
+
+        function renderFavorites() {
+            const favList = document.getElementById('favList');
+            const favEmpty = document.getElementById('favEmpty');
+            if (!favList) return;
+
+            if (favorites.length === 0) {
+                if (favEmpty) favEmpty.style.display = 'block';
+                favList.innerHTML = '';
+                return;
+            }
+            if (favEmpty) favEmpty.style.display = 'none';
+            favList.innerHTML = '';
+            favorites.forEach(function (pwd) {
+                const item = document.createElement('div');
+                item.className = 'history-item';
+                item.innerHTML = '<span>' + pwd + '</span>';
+                const actions = document.createElement('div');
+                actions.className = 'history-actions';
+
+                const copy = document.createElement('button');
+                copy.className = 'icon-btn';
+                copy.setAttribute('aria-label', 'Copy password');
+                copy.title = 'Copy';
+                copy.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+                copy.addEventListener('click', function () {
+                    copyToClipboard(pwd);
+                });
+
+                const remove = document.createElement('button');
+                remove.className = 'icon-btn';
+                remove.setAttribute('aria-label', 'Remove from favorites');
+                remove.title = 'Remove';
+                remove.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+                remove.addEventListener('click', function () {
+                    toggleFavorite(pwd);
+                });
+
+                actions.appendChild(copy);
+                actions.appendChild(remove);
+                item.appendChild(actions);
+                favList.appendChild(item);
+            });
         }
 
         // ----- Clipboard -----
@@ -471,6 +602,8 @@
             generatorSection.style.display = tool === 'generator' ? 'block' : 'none';
             auditSection.style.display = tool === 'audit' ? 'block' : 'none';
             passphraseSection.style.display = tool === 'passphrase' ? 'block' : 'none';
+            const compareSection = document.getElementById('compare');
+            if (compareSection) compareSection.style.display = tool === 'compare' ? 'block' : 'none';
         }
 
         toolBtns.forEach(function (btn) {
@@ -486,11 +619,19 @@
                 window.showToast('Please enter a password to analyze.', 'info');
                 return;
             }
+
+            const csrfToken = document.querySelector('meta[name="csrf-token"]');
+            const headers = {
+                'Accept': 'application/json',
+                'X-CSRFToken': csrfToken ? csrfToken.getAttribute('content') : ''
+            };
+
             auditBtn.disabled = true;
             try {
-                const response = await fetch('/audit/?password=' + encodeURIComponent(password), {
-                    method: 'GET',
-                    headers: { 'Accept': 'application/json' }
+                const response = await fetch('/audit/', {
+                    method: 'POST',
+                    headers: headers,
+                    body: new URLSearchParams({ password: password })
                 });
                 if (!response.ok) {
                     throw new Error('Server error: ' + response.status);
@@ -577,6 +718,104 @@
                 copyToClipboard(passphraseText.textContent === 'Click to generate a passphrase' ? '' : passphraseText.textContent);
             });
         }
+
+        // ----- Password Comparison Tool -----
+        async function comparePasswords() {
+            const pwd1 = document.getElementById('comparePwd1').value;
+            const pwd2 = document.getElementById('comparePwd2').value;
+            const compareResults = document.getElementById('compareResults');
+            const compareError = document.getElementById('compareError');
+
+            if (!pwd1 || !pwd2) {
+                if (compareError) compareError.style.display = 'block';
+                if (compareResults) compareResults.style.display = 'none';
+                return;
+            }
+            if (compareError) compareError.style.display = 'none';
+
+            const csrfToken = document.querySelector('meta[name="csrf-token"]');
+            const headers = {
+                'Accept': 'application/json',
+                'X-CSRFToken': csrfToken ? csrfToken.getAttribute('content') : ''
+            };
+
+            compareBtn.disabled = true;
+            try {
+                const [res1, res2] = await Promise.all([
+                    fetch('/audit/', {
+                        method: 'POST',
+                        headers: headers,
+                        body: new URLSearchParams({ password: pwd1 })
+                    }),
+                    fetch('/audit/', {
+                        method: 'POST',
+                        headers: headers,
+                        body: new URLSearchParams({ password: pwd2 })
+                    })
+                ]);
+
+                if (!res1.ok || !res2.ok) {
+                    throw new Error('Server error: ' + res1.status + '/' + res2.status);
+                }
+
+                const audit1 = await res1.json();
+                const audit2 = await res2.json();
+
+                const score1 = audit1.score;
+                const score2 = audit2.score;
+                const entropy1 = audit1.entropy;
+                const entropy2 = audit2.entropy;
+                const length1 = audit1.length;
+                const length2 = audit2.length;
+
+                let winner = 'tie';
+                if (score1 > score2) winner = 'left';
+                else if (score2 > score1) winner = 'right';
+
+                if (compareResults) {
+                    compareResults.style.display = 'flex';
+                    compareResults.innerHTML = '<div class="compare-card ' + (winner === 'left' ? 'winner' : '') + '">' +
+                        '<h4>Password 1</h4>' +
+                        '<div class="compare-score">' + score1 + '%</div>' +
+                        '<div class="compare-metrics"><span>' + length1 + ' chars</span><span>' + entropy1 + ' bits</span></div>' +
+                        '</div>' +
+                        '<div class="compare-vs">VS</div>' +
+                        '<div class="compare-card ' + (winner === 'right' ? 'winner' : '') + '">' +
+                        '<h4>Password 2</h4>' +
+                        '<div class="compare-score">' + score2 + '%</div>' +
+                        '<div class="compare-metrics"><span>' + length2 + ' chars</span><span>' + entropy2 + ' bits</span></div>' +
+                        '</div>';
+
+                    if (winner !== 'tie') {
+                        const winnerText = document.createElement('div');
+                        winnerText.className = 'compare-winner';
+                        winnerText.textContent = (winner === 'left' ? 'Password 1' : 'Password 2') + ' is stronger';
+                        compareResults.appendChild(winnerText);
+                    }
+                }
+            } catch (error) {
+                console.error('Comparison failed:', error);
+                window.showToast('Failed to compare passwords. Please try again.', 'error');
+            } finally {
+                compareBtn.disabled = false;
+            }
+        }
+
+        const compareBtn = document.getElementById('compareBtn');
+        if (compareBtn) {
+            compareBtn.addEventListener('click', comparePasswords);
+        }
+        ['comparePwd1', 'comparePwd2'].forEach(function (id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        comparePasswords();
+                    }
+                });
+            }
+        });
 
         // ----- Security tip rotation -----
         function rotateTip() {

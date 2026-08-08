@@ -1,13 +1,15 @@
 """
-Root URL configuration for the KeyGuard project.
-Routes all requests to the generator application.
+URL configuration for KeyGuard project.
 """
+
+from django.contrib import admin
 from django.urls import include, path
 
 from generator import views
 
 urlpatterns = [
-    path('', include('generator.urls')),
+    path("admin/", admin.site.urls),
+    path("", include("generator.urls")),
 ]
 
 # Custom 404 handler

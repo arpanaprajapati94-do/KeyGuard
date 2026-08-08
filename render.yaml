@@ -1,0 +1,20 @@
+# Render Blueprint for KeyGuard
+# https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: keyguard
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: "bash build.sh"
+    startCommand: "gunicorn keyguard.wsgi:application"
+    healthCheckPath: /
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_ALLOWED_HOSTS
+        value: ".onrender.com"
+

@@ -23,8 +23,6 @@ SIMILAR_CHARS = set("Il1O0o")
 AMBIGUOUS_CHARS = set("{}[]()/\\'\"`~,;:.<>")
 
 # Symbol pool is split partly to allow excluding ambiguous symbols.
-# Core symbols always remain available.
-CORE_SYMBOLS = "!@#$%^&*"
 
 
 def build_character_pool(use_upper, use_lower, use_numbers,
@@ -201,8 +199,8 @@ PASSPHRASE_WORDS = [
     "tiger", "eagle", "falcon", "cobalt", "ruby", "raven", "wolf", "panda",
     "comet", "ember", "forge", "glacier", "harbor", "iris", "juniper", "kite",
     "lunar", "meadow", "nimbus", "ocean", "pine", "quartz", "river", "summit",
-    "thunder", "velvet", "willow", "zephyr", "amber", "cedar", "drift", "pine",
-    "grove", "hollow", "island", "jade", "koi", "lagoon", "maple", "nova",
+    "thunder", "velvet", "willow", "zephyr", "amber", "cedar", "drift", "grove",
+    "hollow", "island", "jade", "koi", "lagoon", "maple", "nova",
     "onyx", "plum", "quest", "ridge", "stone", "tide", "ume", "vista",
     "wave", "yonder", "blaze", "canyon", "dune", "fern", "gale", "heath",
 ]

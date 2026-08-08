@@ -115,8 +115,8 @@ KeyGuard/
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/yourusername/KeyGuard.git
-cd KeyGuard
+git clone https://github.com/arpanaprajapati94-do/keyguard.git
+cd keyguard
 
 # 2. Create and activate a virtual environment
 python -m venv venv
@@ -142,8 +142,7 @@ python manage.py runserver
 # Set environment variables
 export DJANGO_SECRET_KEY='your-long-random-secret-key'
 export DJANGO_DEBUG='False'
-export DJANGO_ALLOWED_HOSTS='yourdomain.com,www.yourdomain.com'
-export DJANGO_PRODUCTION='True'
+export DJANGO_ALLOWED_HOSTS='keyguard.onrender.com,.onrender.com'
 
 # Collect static files
 python manage.py collectstatic --noinput
@@ -217,7 +216,6 @@ KeyGuard is **privacy-first**:
 | `DJANGO_SECRET_KEY` | Django secret key | Development key |
 | `DJANGO_DEBUG` | Enable debug mode | `True` |
 | `DJANGO_ALLOWED_HOSTS` | Allowed hostnames | `*` |
-| `DJANGO_PRODUCTION` | Enable production security settings | `False` |
 
 ---
 

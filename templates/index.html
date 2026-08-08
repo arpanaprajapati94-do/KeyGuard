@@ -51,6 +51,7 @@
             <button class="tool-btn active" data-tool="generator" role="tab" aria-selected="true">⚡ Password Generator</button>
             <button class="tool-btn" data-tool="audit" role="tab" aria-selected="false">🔍 Password Audit</button>
             <button class="tool-btn" data-tool="passphrase" role="tab" aria-selected="false">🔑 Passphrase</button>
+            <button class="tool-btn" data-tool="compare" role="tab" aria-selected="false">⚔️ Compare</button>
         </div>
     </div>
 </section>
@@ -74,6 +75,10 @@
                     <button class="preset-btn" data-preset="social">💬 Social</button>
                     <button class="preset-btn" data-preset="developer">💻 Developer</button>
                     <button class="preset-btn" data-preset="wifi">📶 WiFi</button>
+                    <button class="preset-btn" data-preset="bank">🏛️ Bank Account</button>
+                    <button class="preset-btn" data-preset="crypto">₿ Crypto Wallet</button>
+                    <button class="preset-btn" data-preset="medical">🏥 Medical</button>
+                    <button class="preset-btn" data-preset="work">💼 Work/Corporate</button>
                 </div>
             </div>
 
@@ -246,6 +251,17 @@
                     <p class="history-empty" id="historyEmpty">No passwords generated yet.</p>
                 </div>
             </div>
+
+            <!-- Favorites Panel -->
+            <div class="history-section">
+                <div class="history-header">
+                    <h3 class="history-title">⭐ Saved Passwords <span class="history-hint">(persisted)</span></h3>
+                    <button id="clearFavoritesBtn" class="btn btn-sm btn-ghost">Clear All</button>
+                </div>
+                <div class="history-list" id="favList">
+                    <p class="history-empty" id="favEmpty">No saved passwords yet. Click the heart icon on any password to save it.</p>
+                </div>
+            </div>
         </div>
     </div>
 </section>
@@ -330,6 +346,32 @@
                         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                     </button>
                 </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Password Comparison Section -->
+<section class="section compare-section" id="compare" style="display:none;">
+    <div class="container">
+        <div class="section-heading animate-in">
+            <h2 class="section-title">Password <span class="gradient-text">Compare</span></h2>
+            <p class="section-subtitle">Compare two passwords side by side to see which is stronger.</p>
+        </div>
+
+        <div class="generator-card glass-card animate-in">
+            <div class="compare-layout">
+                <div class="compare-input-group">
+                    <label for="comparePwd1" class="option-label">Password 1</label>
+                    <input type="text" id="comparePwd1" class="audit-input" placeholder="Enter first password" autocomplete="off">
+                </div>
+                <div class="compare-input-group">
+                    <label for="comparePwd2" class="option-label">Password 2</label>
+                    <input type="text" id="comparePwd2" class="audit-input" placeholder="Enter second password" autocomplete="off">
+                </div>
+                <button id="compareBtn" class="btn btn-primary btn-block">⚔️ Compare Passwords</button>
+                <span class="field-error" id="compareError" style="display:none;">Please enter both passwords.</span>
+                <div class="compare-results" id="compareResults" style="display:none;"></div>
             </div>
         </div>
     </div>
