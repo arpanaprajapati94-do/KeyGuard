@@ -35,32 +35,50 @@
 
     /* ---------- Navbar Toggle (mobile) ---------- */
     const navToggle = document.getElementById('navToggle');
-    const navMenu = document.getElementById('navMenu');
+    const navCenter = document.getElementById('navMenu');
+    const navRight = document.querySelector('.nav-right');
 
-    if (navToggle && navMenu) {
-        navToggle.addEventListener('click', function () {
-            const isOpen = navMenu.classList.toggle('open');
-            navToggle.classList.toggle('active', isOpen);
-            navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        });
+    function toggleMobileMenu() {
+        const isOpen = navCenter.classList.toggle('open');
+        navToggle.classList.toggle('active', isOpen);
+        navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (navRight) {
+            navRight.classList.toggle('open', isOpen);
+        }
+    }
+
+    if (navToggle && navCenter) {
+        navToggle.addEventListener('click', toggleMobileMenu);
 
         // Close menu when a nav link is clicked
-        navMenu.querySelectorAll('a').forEach(function (link) {
+        const allLinks = navCenter.querySelectorAll('a');
+        if (navRight) {
+            navRight.querySelectorAll('a').forEach(function (link) {
+                allLinks.push(link);
+            });
+        }
+        allLinks.forEach(function (link) {
             link.addEventListener('click', function () {
-                navMenu.classList.remove('open');
+                navCenter.classList.remove('open');
                 navToggle.classList.remove('active');
                 navToggle.setAttribute('aria-expanded', 'false');
+                if (navRight) {
+                    navRight.classList.remove('open');
+                }
             });
         });
     }
 
     // Close menu on outside click
     document.addEventListener('click', function (e) {
-        if (navMenu && navMenu.classList.contains('open')) {
-            if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) {
-                navMenu.classList.remove('open');
+        if (navCenter && navCenter.classList.contains('open')) {
+            if (!navCenter.contains(e.target) && !navToggle.contains(e.target) && (!navRight || !navRight.contains(e.target))) {
+                navCenter.classList.remove('open');
                 navToggle.classList.remove('active');
                 navToggle.setAttribute('aria-expanded', 'false');
+                if (navRight) {
+                    navRight.classList.remove('open');
+                }
             }
         }
     });

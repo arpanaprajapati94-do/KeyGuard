@@ -1,62 +1,64 @@
 # 🛡️🔑 KeyGuard - Secure Password Generator
 
-**KeyGuard** is a production-ready, premium-quality password generator built with **Python**, **Django**, **HTML5**, **CSS3**, and **JavaScript**. It generates cryptographically secure passwords using Python's `secrets` module and provides real-time strength analysis, entropy scoring, and crack-time estimation — all wrapped in a premium dark cybersecurity UI with a soft emerald glow.
+[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge)](https://keyguard-fgwc.onrender.com)
+[![Python](https://img.shields.io/badge/Python-3.14-blue?style=for-the-badge&logo=python)](https://www.python.org/)
+[![Django](https://img.shields.io/badge/Django-6.1-green?style=for-the-badge&logo=django)](https://www.djangoproject.com/)
+[![License](https://img.shields.io/badge/License-MIT-emerald?style=for-the-badge)](LICENSE)
 
-![Tech Stack](https://img.shields.io/badge/Python-3.14-blue) ![Django](https://img.shields.io/badge/Django-6.1-green) ![License](https://img.shields.io/badge/License-MIT-emerald) ![Status](https://img.shields.io/badge/Production-Ready-brightgreen)
+**KeyGuard** is a production-ready, full-stack password security toolkit built with **Python**, **Django**, **HTML5**, **CSS3**, and **JavaScript**. It generates cryptographically secure passwords server-side using Python's `secrets` module and provides real-time strength analysis, entropy scoring, crack-time estimation, password auditing, and passphrase generation — all wrapped in a premium dark cybersecurity UI with a soft emerald glow.
 
----
+## 🎯 Why KeyGuard?
 
-## ✨ Features
+- **End-to-end security workflow** — Generate, audit, compare, and export passwords in one place
+- **Privacy-first architecture** — No database, no user accounts, no password storage. Everything stays in the browser except the ephemeral server-side generation
+- **Production deployed** — Live on Render with HTTPS, security headers, and rate limiting
+- **Responsive by design** — Works seamlessly on phone, tablet, laptop, and desktop
+- **100% custom UI** — No third-party UI libraries. Hand-crafted emerald glassmorphism design system
 
-- 🔐 **Secure Password Generation** — Uses Python's cryptographically secure `secrets` module
-- 📏 **Customizable Length** — Adjustable from 8 to 64 characters
-- 🔠 **Character Options** — Uppercase, lowercase, numbers, and symbols toggles
-- 🚫 **Exclusion Options** — Exclude similar `(Il1O0o)` and ambiguous `{}[]()` characters
-- 📊 **Password Strength Meter** — Weak, Medium, Strong, Very Strong
-- 🧮 **Entropy Score** — Real-time Shannon entropy calculation in bits
-- ⏱️ **Estimated Crack Time** — Instant brute-force time estimation
-- 📋 **Copy to Clipboard** — One-click password copying
-- 👁️ **Show/Hide Password** — Toggle password visibility
-- 🔄 **Regenerate** — Instantly generate a new password
-- 📄 **Export to TXT** — Download passwords as a text file
-- 🔢 **Multiple Passwords** — Generate up to 10 at once
-- 📜 **Session History** — Track generated passwords (current session only)
-- ⌨️ **Keyboard Shortcut** — Press `Enter` to generate
+## ✨ Key Features
+
+- 🔐 **Cryptographically Secure Generation** — Server-side `secrets` module, not browser `Math.random()`
+- 📏 **Fully Customizable** — Length 8–64, uppercase, lowercase, numbers, symbols, exclusions
+- 🚫 **Smart Exclusions** — Remove similar `(Il1O0o)` and ambiguous `{}[]()` characters
+- 📊 **Real-time Strength Analysis** — Entropy bits, crack time estimate, 0–100 security score
+- 🔍 **Password Audit Tool** — Paste any password to analyze strength, common-password detection, and suggestions
+- ⚔️ **Password Compare** — Side-by-side comparison of two passwords
+- 🔑 **Passphrase Generator** — Memorable word-based passphrases (3–8 words)
+- 🏦 **10 Smart Presets** — Banking, Email, Gaming, Social, Developer, WiFi, Bank Account, Crypto, Medical, Work
+- 📋 **One-click Copy / Show-Hide / Regenerate**
+- 📄 **TXT Export** — Download generated passwords
+- 🔢 **Batch Generation** — Generate up to 10 passwords at once
+- 📜 **Session History + Favorites** — Track and save passwords locally
+- ✅ **Live Rules Checklist** — Real-time security requirement validation
+- 🚫 **Common Password Detection** — Warns against known-breached passwords
+- 💡 **Security Tips** — Rotating best-practice tips
+- 🌙 **Dark/Light Mode** — Persistent theme preference
+- 📱 **Fully Responsive** — Mobile-first design for all screen sizes
 - 🔔 **Toast Notifications** — Elegant feedback for every action
-- 🌙 **Dark/Light Mode** — Persistent theme preference with localStorage
-- 📱 **Fully Responsive** — Mobile-first design for all devices
-- 🎨 **Premium Emerald Glassmorphism UI** — Gradients, glows, and smooth animations
-- 🔍 **Password Audit Tool** — Analyze any existing password for strength, entropy, crack time, and suggestions
-- 🔑 **Passphrase Generator** — Create memorable, secure word-based passphrases (3–8 words)
-- 🏦 **Generator Presets** — One-click presets for Banking, Email, Gaming, Social, Developer, and WiFi
-- ✅ **Live Rules Checklist** — Real-time checklist of password security requirements
-- 🚫 **Common Password Detection** — Warns if a password appears in a known-breached list
-- 💡 **Random Security Tips** — Rotating cybersecurity tips in the generator panel
-- 🎯 **Security Score** — 0–100 score for every generated and audited password
-
----
+- ⌨️ **Keyboard Shortcuts** — Press `Enter` to generate
+- 🚀 **Live on Render** — Production-ready with HTTPS, HSTS, secure cookies, and rate limiting
 
 ## 📄 Pages
 
 | Page | Route | Description |
 |------|-------|-------------|
 | Home | `/` | Hero, password generator, features, security tips, FAQ |
-| About | `/about/` | Mission and values |
+| About | `/about/` | Mission, values, and technology stack |
+| How It Works | `/how-it-works/` | Security architecture, entropy, privacy details |
 | Contact | `/contact/` | Contact form |
 | Privacy Policy | `/privacy/` | Privacy statements |
 | Terms of Service | `/terms/` | Usage terms |
 | Custom 404 | *(any invalid URL)* | Friendly not-found page |
 
----
-
 ## 🛠️ Tech Stack
 
-- **Backend:** Python 3.14, Django 6.1
-- **Frontend:** HTML5, CSS3, Vanilla JavaScript
-- **Security:** Python `secrets` module (cryptographically secure random)
-- **No third-party UI libraries** — 100% custom CSS
-
----
+| Category | Technologies |
+|----------|-------------|
+| **Backend** | Python 3.14, Django 6.1 |
+| **Frontend** | HTML5, CSS3, Vanilla JavaScript |
+| **Security** | Python `secrets` module (CSPRNG), CSRF protection, rate limiting |
+| **Deployment** | Render, WhiteNoise, Gunicorn |
+| **No external UI frameworks** | 100% custom CSS with CSS variables and glassmorphism |
 
 ## 📁 Project Structure
 
@@ -81,15 +83,19 @@ KeyGuard/
 │   ├── apps.py                # App configuration
 │   ├── urls.py                # App URL routes
 │   ├── views.py               # View functions
-│   └── utils.py               # Password generation utilities
+│   ├── utils.py               # Password generation utilities
+│   └── middleware.py          # Rate limiting middleware
 │
 ├── templates/                 # HTML templates
 │   ├── base.html              # Base layout (navbar, footer, toasts)
 │   ├── index.html             # Home page (hero + generator)
 │   ├── about.html             # About page
+│   ├── how-it-works.html      # Security/how it works page
 │   ├── contact.html           # Contact page
 │   ├── privacy.html           # Privacy policy
 │   ├── terms.html             # Terms of service
+│   ├── login.html             # Login UI
+│   ├── signup.html            # Signup UI
 │   └── 404.html               # Custom 404 page
 │
 └── static/                    # Static assets
@@ -102,9 +108,11 @@ KeyGuard/
         └── favicon.svg        # Emerald shield + key favicon
 ```
 
----
-
 ## 🚀 Getting Started
+
+### 🎮 Live Demo
+
+**Try it now:** [https://keyguard-fgwc.onrender.com](https://keyguard-fgwc.onrender.com)
 
 ### Prerequisites
 
@@ -147,79 +155,11 @@ export DJANGO_ALLOWED_HOSTS='keyguard.onrender.com,.onrender.com'
 # Collect static files
 python manage.py collectstatic --noinput
 
-# Run with a production WSGI server (e.g., gunicorn)
+# Run with a production WSGI server
 gunicorn keyguard.wsgi:application
 ```
 
----
-
-## 🎨 Design System
-
-The UI uses a premium emerald cybersecurity theme with glassmorphism effects:
-
-| Element | Color |
-|---------|-------|
-| Background | `#0B0B0B` |
-| Cards | `#18181B` |
-| Primary | `#10B981` |
-| Secondary | `#22C55E` |
-| Accent | `#86EFAC` |
-| Text | `#FFFFFF` |
-| Muted Text | `#A1A1AA` |
-| Border | `rgba(255,255,255,0.08)` |
-| Hover | `#27272A` |
-| Success | `#22C55E` |
-| Warning | `#F59E0B` |
-| Error | `#EF4444` |
-
----
-
-## 🔍 How It Works
-
-### Password Generation
-
-Passwords are generated **server-side** using Python's `secrets` module, which provides a cryptographically secure random number generator. This ensures:
-
-- **Unpredictability** — Results cannot be predicted or reproduced
-- **Security** — Suitable for real-world security applications
-- **Customization** — Full control over character set and length
-
-### Strength Analysis
-
-The strength meter uses **Shannon entropy** to measure password unpredictability:
-
-```
-entropy (bits) = length × log₂(charset_size)
-```
-
-- **Weak** (< 45 bits) — Easily cracked
-- **Medium** (45–59 bits) — Moderate protection
-- **Strong** (60–79 bits) — Good for most accounts
-- **Very Strong** (≥ 80 bits) — Excellent protection
-
-### Privacy
-
-KeyGuard is **privacy-first**:
-- **No passwords are stored** on any server
-- No database models or user accounts
-- Password history exists **only in browser memory** during your session
-- No tracking or analytics cookies
-
----
-
-## ⚙️ Configuration
-
-### Environment Variables
-
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `DJANGO_SECRET_KEY` | Django secret key | Development key |
-| `DJANGO_DEBUG` | Enable debug mode | `True` |
-| `DJANGO_ALLOWED_HOSTS` | Allowed hostnames | `*` |
-
----
-
-## 🧪 Testing
+## 🧪 Testing & Verification
 
 ```bash
 python manage.py check           # Verify project configuration
@@ -227,36 +167,18 @@ python manage.py check --deploy  # Production security checks
 python manage.py runserver       # Start development server
 ```
 
----
+## 🔒 Security & Privacy
 
-## 🔒 Security Best Practices
-
-KeyGuard helps you create strong passwords, but remember:
-
-1. **Use a unique password** for every account
-2. **Never reuse passwords** across services
-3. **Enable two-factor authentication** wherever possible
-4. **Use a reputable password manager** to store credentials
-5. **Change compromised passwords immediately**
-
----
-
-## 🚧 Future Scope
-
-- 🔑 Chrome/Browser extension
-- 🧩 Password manager integration
-- 📊 Advanced password analytics dashboard
-- 🌍 Multi-language support
-- 📱 Native mobile applications
-- 🔐 User accounts with encrypted vault storage
-
----
+- **No passwords stored** — Generated passwords exist only in your browser session
+- **No database** — No user accounts, no password tables, no data persistence
+- **Server-side randomness** — Uses Python's `secrets` module (OS-level CSPRNG)
+- **CSRF protected** — All form submissions include CSRF tokens
+- **Rate limiting** — API endpoints limited to 20 requests/minute per IP
+- **Production headers** — HSTS, secure cookies, HTTPS redirect, X-Frame-Options
 
 ## 📝 License
 
 This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
-
----
 
 ## 🤝 Contributing
 
