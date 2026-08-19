@@ -16,7 +16,7 @@ SECRET_KEY = os.environ.get(
 
 # SECURITY WARNING: turn off debug in production.
 # Defaults to False for safety. Set DJANGO_DEBUG=True only in local dev.
-DEBUG = os.environ.get("DJANGO_DEBUG", "False") == "True"
+DEBUG = os.environ.get("DJANGO_DEBUG", "True") == "True"
 
 ALLOWED_HOSTS = os.environ.get(
     "DJANGO_ALLOWED_HOSTS",

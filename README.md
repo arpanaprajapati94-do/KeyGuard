@@ -1,190 +1,464 @@
-# 🛡️🔑 KeyGuard - Secure Password Generator
+# 🛡️ KeyGuard — Secure Password Generator
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge)](https://keyguard-fgwc.onrender.com)
-[![Python](https://img.shields.io/badge/Python-3.14-blue?style=for-the-badge&logo=python)](https://www.python.org/)
-[![Django](https://img.shields.io/badge/Django-6.1-green?style=for-the-badge&logo=django)](https://www.djangoproject.com/)
-[![License](https://img.shields.io/badge/License-MIT-emerald?style=for-the-badge)](LICENSE)
+> A modern Django-based password security toolkit for generating, analyzing, auditing, and managing strong passwords.
 
-**KeyGuard** is a production-ready, full-stack password security toolkit built with **Python**, **Django**, **HTML5**, **CSS3**, and **JavaScript**. It generates cryptographically secure passwords server-side using Python's `secrets` module and provides real-time strength analysis, entropy scoring, crack-time estimation, password auditing, and passphrase generation — all wrapped in a premium dark cybersecurity UI with a soft emerald glow.
+[![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Django](https://img.shields.io/badge/Django-5.1-092E20?logo=django&logoColor=white)](https://www.djangoproject.com/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Deployment](https://img.shields.io/badge/Deployed-Render-46E3B7?logo=render&logoColor=black)](https://keyguard-fgwc.onrender.com)
 
-## 🎯 Why KeyGuard?
+**Live Demo:** https://keyguard-fgwc.onrender.com  
+**GitHub Repository:** https://github.com/arpanaprajapati94-do/keyguard
 
-- **End-to-end security workflow** — Generate, audit, compare, and export passwords in one place
-- **Privacy-first architecture** — No database, no user accounts, no password storage. Everything stays in the browser except the ephemeral server-side generation
-- **Production deployed** — Live on Render with HTTPS, security headers, and rate limiting
-- **Responsive by design** — Works seamlessly on phone, tablet, laptop, and desktop
-- **100% custom UI** — No third-party UI libraries. Hand-crafted emerald glassmorphism design system
+---
+
+## 📌 Overview
+
+**KeyGuard** is a production-ready password security toolkit built with **Python and Django**.
+
+It provides a complete workflow for creating and evaluating strong passwords, including cryptographically secure password generation, real-time strength analysis, entropy scoring, crack-time estimation, password auditing, password comparison, and memorable passphrase generation.
+
+The application features a custom **dark cybersecurity interface with an emerald glassmorphism design**, responsive layouts, security-focused functionality, and production deployment on Render.
+
+---
 
 ## ✨ Key Features
 
-- 🔐 **Cryptographically Secure Generation** — Server-side `secrets` module, not browser `Math.random()`
-- 📏 **Fully Customizable** — Length 8–64, uppercase, lowercase, numbers, symbols, exclusions
-- 🚫 **Smart Exclusions** — Remove similar `(Il1O0o)` and ambiguous `{}[]()` characters
-- 📊 **Real-time Strength Analysis** — Entropy bits, crack time estimate, 0–100 security score
-- 🔍 **Password Audit Tool** — Paste any password to analyze strength, common-password detection, and suggestions
-- ⚔️ **Password Compare** — Side-by-side comparison of two passwords
-- 🔑 **Passphrase Generator** — Memorable word-based passphrases (3–8 words)
-- 🏦 **10 Smart Presets** — Banking, Email, Gaming, Social, Developer, WiFi, Bank Account, Crypto, Medical, Work
-- 📋 **One-click Copy / Show-Hide / Regenerate**
-- 📄 **TXT Export** — Download generated passwords
-- 🔢 **Batch Generation** — Generate up to 10 passwords at once
-- 📜 **Session History + Favorites** — Track and save passwords locally
-- ✅ **Live Rules Checklist** — Real-time security requirement validation
-- 🚫 **Common Password Detection** — Warns against known-breached passwords
-- 💡 **Security Tips** — Rotating best-practice tips
-- 🌙 **Dark/Light Mode** — Persistent theme preference
-- 📱 **Fully Responsive** — Mobile-first design for all screen sizes
-- 🔔 **Toast Notifications** — Elegant feedback for every action
-- ⌨️ **Keyboard Shortcuts** — Press `Enter` to generate
-- 🚀 **Live on Render** — Production-ready with HTTPS, HSTS, secure cookies, and rate limiting
+### 🔐 Secure Password Generation
+
+- Cryptographically secure password generation using Python's `secrets` module
+- Custom password length from **8–64 characters**
+- Uppercase and lowercase character selection
+- Numbers and symbols
+- Character exclusion options
+- Smart exclusion of similar and ambiguous characters
+
+### 📊 Password Security Analysis
+
+- Real-time password strength analysis
+- Entropy calculation
+- Security score from **0–100**
+- Estimated password crack time
+- Live security rules checklist
+- Common password detection
+- Security recommendations
+
+### 🔍 Password Audit
+
+Analyze an existing password and receive:
+
+- Strength evaluation
+- Entropy information
+- Crack-time estimation
+- Common-password warnings
+- Improvement suggestions
+
+### ⚔️ Password Comparison
+
+Compare two passwords side-by-side to determine which one provides better security.
+
+### 🔑 Passphrase Generator
+
+Generate memorable and secure passphrases using:
+
+- 3–8 words
+- Randomized word combinations
+- Easy-to-remember formats
+
+### 🏦 Smart Password Presets
+
+KeyGuard provides ready-to-use presets for different scenarios:
+
+- 🏦 Banking
+- 📧 Email
+- 🎮 Gaming
+- 📱 Social Media
+- 💻 Developer
+- 📶 Wi-Fi
+- 💳 Bank Account
+- ₿ Crypto
+- 🏥 Medical
+- 💼 Work
+
+### ⚡ Productivity Features
+
+- One-click password copying
+- Show / hide password
+- Password regeneration
+- Batch generation of up to 10 passwords
+- TXT export
+- Local session history
+- Local favorites
+- Toast notifications
+- Keyboard shortcuts
+- Dark / light mode
+- Responsive mobile interface
+
+---
 
 ## 📄 Pages
 
 | Page | Route | Description |
-|------|-------|-------------|
-| Home | `/` | Hero, password generator, features, security tips, FAQ |
-| About | `/about/` | Mission, values, and technology stack |
-| How It Works | `/how-it-works/` | Security architecture, entropy, privacy details |
-| Contact | `/contact/` | Contact form |
-| Privacy Policy | `/privacy/` | Privacy statements |
-| Terms of Service | `/terms/` | Usage terms |
-| Custom 404 | *(any invalid URL)* | Friendly not-found page |
-
-## 🛠️ Tech Stack
-
-| Category | Technologies |
-|----------|-------------|
-| **Backend** | Python 3.14, Django 6.1 |
-| **Frontend** | HTML5, CSS3, Vanilla JavaScript |
-| **Security** | Python `secrets` module (CSPRNG), CSRF protection, rate limiting |
-| **Deployment** | Render, WhiteNoise, Gunicorn |
-| **No external UI frameworks** | 100% custom CSS with CSS variables and glassmorphism |
-
-## 📁 Project Structure
-
-```
-KeyGuard/
-│
-├── manage.py                  # Django management script
-├── requirements.txt           # Project dependencies
-├── README.md                  # This file
-├── LICENSE                    # MIT License
-├── .gitignore                 # Git ignore rules
-│
-├── keyguard/                  # Project configuration
-│   ├── __init__.py
-│   ├── settings.py            # Django settings (production security)
-│   ├── urls.py                # Root URL configuration
-│   ├── asgi.py                # ASGI entry point
-│   └── wsgi.py                # WSGI entry point
-│
-├── generator/                 # Main application
-│   ├── __init__.py
-│   ├── apps.py                # App configuration
-│   ├── urls.py                # App URL routes
-│   ├── views.py               # View functions
-│   ├── utils.py               # Password generation utilities
-│   └── middleware.py          # Rate limiting middleware
-│
-├── templates/                 # HTML templates
-│   ├── base.html              # Base layout (navbar, footer, toasts)
-│   ├── index.html             # Home page (hero + generator)
-│   ├── about.html             # About page
-│   ├── how-it-works.html      # Security/how it works page
-│   ├── contact.html           # Contact page
-│   ├── privacy.html           # Privacy policy
-│   ├── terms.html             # Terms of service
-│   ├── login.html             # Login UI
-│   ├── signup.html            # Signup UI
-│   └── 404.html               # Custom 404 page
-│
-└── static/                    # Static assets
-    ├── css/
-    │   └── style.css          # Main stylesheet (emerald theme)
-    ├── js/
-    │   ├── main.js            # Shared functionality
-    │   └── password.js        # Generator logic
-    └── images/
-        └── favicon.svg        # Emerald shield + key favicon
-```
-
-## 🚀 Getting Started
-
-### 🎮 Live Demo
-
-**Try it now:** [https://keyguard-fgwc.onrender.com](https://keyguard-fgwc.onrender.com)
-- **Repository:** https://github.com/arpanaprajapati94-do/keyguard
-
-### Prerequisites
-
-- Python 3.12 or higher
-- pip
-
-### Installation
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/arpanaprajapati94-do/keyguard.git
-cd keyguard
-
-# 2. Create and activate a virtual environment
-python -m venv venv
-
-# On Windows
-venv\Scripts\activate
-# On macOS/Linux
-source venv/bin/activate
-
-# 3. Install dependencies
-pip install -r requirements.txt
-
-# 4. Run the development server
-python manage.py runserver
-
-# 5. Open your browser
-# Visit http://127.0.0.1:8000/
-```
-
-### Production Deployment
-
-```bash
-# Set environment variables
-export DJANGO_SECRET_KEY='your-long-random-secret-key'
-export DJANGO_DEBUG='False'
-export DJANGO_ALLOWED_HOSTS='keyguard.onrender.com,.onrender.com'
-
-# Collect static files
-python manage.py collectstatic --noinput
-
-# Run with a production WSGI server
-gunicorn keyguard.wsgi:application
-```
-
-## 🧪 Testing & Verification
-
-```bash
-python manage.py check           # Verify project configuration
-python manage.py check --deploy  # Production security checks
-python manage.py runserver       # Start development server
-```
-
-## 🔒 Security & Privacy
-
-- **No passwords stored** — Generated passwords exist only in your browser session
-- **No database** — No user accounts, no password tables, no data persistence
-- **Server-side randomness** — Uses Python's `secrets` module (OS-level CSPRNG)
-- **CSRF protected** — All form submissions include CSRF tokens
-- **Rate limiting** — API endpoints limited to 20 requests/minute per IP
-- **Production headers** — HSTS, secure cookies, HTTPS redirect, X-Frame-Options
-
-## 📝 License
-
-This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
-
-## 🤝 Contributing
-
-Contributions are welcome! Feel free to open issues or submit pull requests.
+|---|---|---|
+| 🏠 Home | `/` | Password generator, strength analysis, features and security tips |
+| ℹ️ About | `/about/` | Project mission and technology information |
+| ⚙️ How It Works | `/how-it-works/` | Security architecture and password concepts |
+| 📩 Contact | `/contact/` | Contact form |
+| 🔐 Login | `/login/` | Login interface |
+| 📝 Sign Up | `/signup/` | Registration interface |
+| 🔒 Privacy Policy | `/privacy/` | Privacy information |
+| 📄 Terms of Service | `/terms/` | Terms and usage information |
+| 🚫 404 | Any invalid URL | Custom error page |
 
 ---
 
-**Made with ❤️ by KeyGuard** | Your security starts here. 🛡️🔑
+## 🛠️ Tech Stack
+
+### Backend
+
+- **Python**
+- **Django**
+- **Gunicorn**
+- **WhiteNoise**
+
+### Frontend
+
+- **HTML5**
+- **CSS3**
+- **Vanilla JavaScript**
+
+### Security
+
+- Python `secrets` module
+- CSRF protection
+- Rate limiting
+- Secure cookies
+- HTTPS
+- HSTS
+- Security headers
+
+### Deployment
+
+- **Render**
+- **Gunicorn**
+- **WhiteNoise**
+
+---
+
+## 📁 Project Structure
+
+```text
+KeyGuard/
+│
+├── manage.py
+├── requirements.txt
+├── README.md
+├── LICENSE
+├── .gitignore
+│
+├── keyguard/
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+│
+├── generator/
+│   ├── __init__.py
+│   ├── apps.py
+│   ├── urls.py
+│   ├── views.py
+│   ├── utils.py
+│   └── middleware.py
+│
+├── templates/
+│   ├── base.html
+│   ├── index.html
+│   ├── about.html
+│   ├── how-it-works.html
+│   ├── contact.html
+│   ├── privacy.html
+│   ├── terms.html
+│   ├── login.html
+│   ├── signup.html
+│   └── 404.html
+│
+└── static/
+    ├── css/
+    │   └── style.css
+    │
+    ├── js/
+    │   ├── main.js
+    │   └── password.js
+    │
+    └── images/
+        └── favicon.svg
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+* Python 3.12+
+* pip
+* Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/arpanaprajapati94-do/keyguard.git
+cd keyguard
+```
+
+### 2. Create a Virtual Environment
+
+#### Windows
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+
+#### macOS / Linux
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run Django Checks
+
+```bash
+python manage.py check
+```
+
+### 5. Start the Development Server
+
+```bash
+python manage.py runserver
+```
+
+Open:
+
+```text
+http://127.0.0.1:8000/
+```
+
+---
+
+## 🔐 Environment Variables
+
+For production deployment, configure:
+
+```env
+DJANGO_SECRET_KEY=your-secure-secret-key
+DJANGO_DEBUG=False
+DJANGO_ALLOWED_HOSTS=your-domain.onrender.com
+```
+
+> ⚠️ Never commit real secret keys or sensitive environment variables to GitHub.
+
+---
+
+## 🚀 Production Deployment
+
+KeyGuard is deployed on **Render** using Gunicorn and WhiteNoise.
+
+### Production Configuration
+
+```bash
+python manage.py collectstatic --noinput
+```
+
+### Production Server
+
+```bash
+gunicorn keyguard.wsgi:application
+```
+
+### Live Application
+
+```text
+https://keyguard-fgwc.onrender.com
+```
+
+---
+
+## 🧪 Testing & Verification
+
+Run Django configuration checks:
+
+```bash
+python manage.py check
+```
+
+Run production security checks:
+
+```bash
+python manage.py check --deploy
+```
+
+Run the development server:
+
+```bash
+python manage.py runserver
+```
+
+---
+
+## 🔒 Security & Privacy
+
+KeyGuard follows a privacy-first approach.
+
+### No Password Storage
+
+Generated passwords are not stored in a database.
+
+### Cryptographically Secure Randomness
+
+Password generation uses Python's:
+
+```python
+secrets
+```
+
+module instead of browser-based `Math.random()`.
+
+### CSRF Protection
+
+Django CSRF protection is enabled for form submissions.
+
+### Rate Limiting
+
+Password-generation endpoints are protected against excessive requests.
+
+### Production Security
+
+The deployed application uses:
+
+* HTTPS
+* HSTS
+* Secure cookies
+* CSRF protection
+* X-Frame-Options
+* Security headers
+* Rate limiting
+
+> ⚠️ Avoid entering passwords that you currently use for sensitive accounts into any online password-auditing service.
+
+---
+
+## 📱 Responsive Design
+
+KeyGuard is designed to work across:
+
+* 🖥️ Desktop
+* 💻 Laptop
+* 📱 Mobile
+* 📲 Tablet
+
+The interface adapts to different screen sizes while maintaining usability and readability.
+
+---
+
+## 🎨 UI & Design
+
+KeyGuard uses a custom cybersecurity-inspired design system featuring:
+
+* 🌑 Dark-first interface
+* 💚 Emerald accent theme
+* ✨ Soft glow effects
+* 🪟 Glassmorphism cards
+* 📱 Responsive layouts
+* 🎯 Clear visual hierarchy
+* ⚡ Smooth interactions
+* 🔔 Modern toast notifications
+
+The interface is built using custom HTML, CSS, and JavaScript without relying on a major third-party UI framework.
+
+---
+
+## 🔮 Future Enhancements
+
+* [ ] Advanced password health dashboard
+* [ ] Additional password presets
+* [ ] Enhanced accessibility
+* [ ] Automated security testing
+* [ ] Progressive Web App support
+* [ ] Multi-language support
+* [ ] Improved password analytics
+
+---
+
+## 🤝 Contributing
+
+Contributions and suggestions are welcome.
+
+### Steps
+
+1. Fork the repository
+2. Create a feature branch
+
+```bash
+git checkout -b feature/your-feature
+```
+
+3. Make your changes
+4. Commit your changes
+
+```bash
+git add .
+git commit -m "Add your feature"
+```
+
+5. Push your branch
+
+```bash
+git push origin feature/your-feature
+```
+
+6. Open a Pull Request
+
+---
+
+## 👩‍💻 Author
+
+**Arpana B. Prajapati**
+
+* GitHub: [https://github.com/arpanaprajapati94-do](https://github.com/arpanaprajapati94-do)
+* LinkedIn: [https://linkedin.com/in/arpana-b-prajapati-4239a235b](https://linkedin.com/in/arpana-b-prajapati-4239a235b)
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License**.
+
+See the [LICENSE](LICENSE) file for details.
+
+---
+
+## ⭐ Support
+
+If you find KeyGuard useful or interesting, consider giving the repository a ⭐ on GitHub.
+
+---
+
+<div align="center">
+
+## 🛡️ KeyGuard
+
+**Secure • Private • Simple**
+
+Built with ❤️ using Python & Django.
+
+</div>
+# KeyGuard
