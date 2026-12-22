@@ -79,7 +79,11 @@ def generate_password(length, use_upper=True, use_lower=True,
     Length is clamped to the range [8, 64].
     """
     # Clamp length to a safe range
-    length = max(8, min(64, int(length)))
+    try:
+        length = int(length)
+    except (TypeError, ValueError):
+        length = 16
+    length = max(8, min(64, length))
 
     pool = build_character_pool(
         use_upper, use_lower, use_numbers,
@@ -89,11 +93,26 @@ def generate_password(length, use_upper=True, use_lower=True,
     # Ensure at least one character from each selected category is present
     guarantees = []
     if use_upper:
-        guarantees.append(UPPERCASE)
+        guarantee_pool = UPPERCASE
+        if exclude_similar:
+            guarantee_pool = "".join(c for c in guarantee_pool
+                                     if c not in SIMILAR_CHARS)
+        if guarantee_pool:
+            guarantees.append(guarantee_pool)
     if use_lower:
-        guarantees.append(LOWERCASE)
+        guarantee_pool = LOWERCASE
+        if exclude_similar:
+            guarantee_pool = "".join(c for c in guarantee_pool
+                                     if c not in SIMILAR_CHARS)
+        if guarantee_pool:
+            guarantees.append(guarantee_pool)
     if use_numbers:
-        guarantees.append(DIGITS)
+        guarantee_pool = DIGITS
+        if exclude_similar:
+            guarantee_pool = "".join(c for c in guarantee_pool
+                                     if c not in SIMILAR_CHARS)
+        if guarantee_pool:
+            guarantees.append(guarantee_pool)
     if use_symbols:
         # Only use symbols that were not excluded
         symbol_pool = SYMBOLS
@@ -213,7 +232,13 @@ def generate_passphrase(word_count=5, separator="-"):
     More memorable than a random character password while remaining
     cryptographically secure. Returns a string like "tiger-cobalt-rain-ember".
     """
-    word_count = max(3, min(8, int(word_count)))
+    try:
+        word_count = int(word_count)
+    except (TypeError, ValueError):
+        word_count = 5
+    word_count = max(3, min(8, word_count))
+    if not isinstance(separator, str):
+        separator = "-"
     words = [secrets.choice(PASSPHRASE_WORDS) for _ in range(word_count)]
     return separator.join(words)
 

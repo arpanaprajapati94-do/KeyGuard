@@ -51,11 +51,9 @@
         navToggle.addEventListener('click', toggleMobileMenu);
 
         // Close menu when a nav link is clicked
-        const allLinks = navCenter.querySelectorAll('a');
+        const allLinks = Array.from(navCenter.querySelectorAll('a'));
         if (navRight) {
-            navRight.querySelectorAll('a').forEach(function (link) {
-                allLinks.push(link);
-            });
+            allLinks.push(...navRight.querySelectorAll('a'));
         }
         allLinks.forEach(function (link) {
             link.addEventListener('click', function () {
